@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0a1628" />
+  <title>CTOS ONE</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- LOGIN -->
+    <div id="login-view" class="view active">
+      <div class="login-card">
+        <div class="logo">
+          <small>PLATAFORMA DE OPERAÇÕES DIGITAIS</small>
+          <h1>CTOS <span>ONE</span></h1>
+        </div>
+        <p class="subtitle">Acesso autorizado · Dispositivos sob seu controle</p>
+        <form id="login-form">
+          <label>E-mail</label>
+          <input type="email" id="login-email" required autocomplete="username" placeholder="seu@email.com" />
+          <label>Senha</label>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" />
+          <button type="submit" id="login-btn">Entrar</button>
+          <p id="login-error" class="error" hidden></p>
+        </form>
+        <p class="hint">Primeiro acesso: use as credenciais definidas no bootstrap do servidor.</p>
+      </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-view" class="view">
+      <header>
+        <div class="brand">
+          <small>CTOS</small>
+          <strong>ONE</strong>
+        </div>
+        <div class="header-right">
+          <span id="user-name" class="user-badge"></span>
+          <button id="logout-btn" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <nav class="bottom-nav">
+        <button data-tab="dashboard" class="nav-item active">Dashboard</button>
+        <button data-tab="devices" class="nav-item">Dispositivos</button>
+        <button data-tab="audit" class="nav-item">Auditoria</button>
+      </nav>
+
+      <main>
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="tab active">
+          <div class="hero">
+            <p class="eyebrow">CENTRAL DE CONTROLE</p>
+            <h2>Visibilidade. Segurança. Evidências.</h2>
+            <p>Gerencie apenas ativos autorizados e acompanhe operações auditáveis.</p>
+          </div>
+          <div class="stats" id="stats-grid">
+            <article><small>DISPOSITIVOS</small><strong id="stat-devices">—</strong></article>
+            <article><small>ONLINE</small><strong id="stat-online">—</strong></article>
+            <article><small>EVENTOS</small><strong id="stat-events">—</strong></article>
+            <article><small>USUÁRIOS</small><strong id="stat-users">—</strong></article>
+          </div>
+          <div class="panel">
+            <h3>Status do Sistema</h3>
+            <div class="status-row">
+              <span>API</span>
+              <span id="api-status" class="badge">verificando…</span>
+            </div>
+            <div class="status-row">
+              <span>Ambiente</span>
+              <span id="env-status" class="badge muted">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEVICES -->
+        <section id="tab-devices" class="tab">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Inventário de Dispositivos</h3>
+              <button id="btn-add-device" class="btn-primary">+ Adicionar</button>
+            </div>
+            <div id="device-list" class="list"></div>
+          </div>
+
+          <!-- Modal / form -->
+          <div id="device-form-overlay" class="overlay" hidden>
+            <div class="modal">
+              <h3>Cadastrar Dispositivo Autorizado</h3>
+              <form id="device-form">
+                <label>Nome</label>
+                <input id="dev-name" required maxlength="120" placeholder="iPhone 15 · Trabalho" />
+                <label>Plataforma</label>
+                <select id="dev-platform">
+                  <option value="ios">iOS</option>
+                  <option value="android">Android</option>
+                  <option value="windows">Windows</option>
+                  <option value="macos">macOS</option>
+                  <option value="linux">Linux</option>
+                  <option value="other">Outro</option>
+                </select>
+                <label>Proprietário / Responsável</label>
+                <input id="dev-owner" required maxlength="120" placeholder="Seu nome ou setor" />
+                <label>Notas (opcional)</label>
+                <textarea id="dev-notes" maxlength="1000" rows="2" placeholder="Observações"></textarea>
+                <label class="checkbox">
+                  <input type="checkbox" id="dev-auth" required />
+                  Confirmo que tenho autorização explícita para cadastrar este dispositivo.
+                </label>
+                <div class="modal-actions">
+                  <button type="button" id="btn-cancel-device" class="btn-ghost">Cancelar</button>
+                  <button type="submit" class="btn-primary">Cadastrar</button>
+                </div>
+                <p id="device-error" class="error" hidden></p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUDIT -->
+        <section id="tab-audit" class="tab">
+          <div class="panel">
+            <h3>Histórico de Auditoria</h3>
+            <div id="audit-list" class="list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
